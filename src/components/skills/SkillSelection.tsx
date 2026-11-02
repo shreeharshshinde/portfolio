@@ -1,11 +1,12 @@
 import React, { Suspense, useState, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html, Environment, useTexture } from '@react-three/drei';
+import { OrbitControls, Html, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { Stars } from '@react-three/drei';
 import { Nebula } from '../stars/Nebula';
 import { CosmicParticles } from '../stars/CosmicParticles';
 import { DeepSpace9 } from './ScifiTower';
+import { useSvgTexture } from '../../hooks/useSvgTexture';
 // import { Gyroscope } from './Gyroscope';
 
 
@@ -348,8 +349,8 @@ const TechCoin: React.FC<{
     const orbitRef = useRef<THREE.Group>(null);
     const [hovered, setHovered] = useState(false);
 
-    // Load the logo as a texture
-    const texture = useTexture(skill.logo);
+    // Load the logo as an SVG CanvasTexture
+    const texture = useSvgTexture(skill.logo);
 
     // Animate
     useFrame((state) => {
