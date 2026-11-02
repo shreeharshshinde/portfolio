@@ -400,7 +400,7 @@ const TechCoin: React.FC<{
             >
                 {/* Coin Edge/Rim - Dark Titanium */}
                 <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-                    <cylinderGeometry args={[1.2, 1.2, 0.2, 64]} />
+                    <cylinderGeometry args={[1.35, 1.35, 0.22, 64]} />
                     <meshStandardMaterial
                         color="#1e293b" // Slate 800
                         metalness={1}
@@ -411,7 +411,7 @@ const TechCoin: React.FC<{
 
                 {/* Coin Face Front - Holographic Black Glass backing */}
                 <mesh position={[0, 0, 0.11]} rotation={[0, 0, 0]}>
-                    <circleGeometry args={[1.1, 64]} />
+                    <circleGeometry args={[1.25, 64]} />
                     <meshPhysicalMaterial
                         color="#000000"
                         metalness={0.9}
@@ -424,23 +424,27 @@ const TechCoin: React.FC<{
 
                 {/* Glowing Ring Insert */}
                 <mesh rotation={[Math.PI / 2, 0, 0]}>
-                    <torusGeometry args={[1.2, 0.02, 16, 100]} />
+                    <torusGeometry args={[1.35, 0.025, 16, 100]} />
                     <meshBasicMaterial color={hovered ? skill.color : "#334155"} />
                 </mesh>
 
-                {/* Logo Decal - Front */}
-                <mesh position={[0, 0, 0.12]} rotation={[0, 0, 0]}>
-                    <circleGeometry args={[0.9, 64]} />
-                    <meshBasicMaterial
-                        map={texture}
-                        transparent
-                        opacity={hovered ? 1 : 0.8}
-                    />
-                </mesh>
+                {/* Logo Decal - Front (Circular & Larger) */}
+                {texture && (
+                    <mesh position={[0, 0, 0.12]} rotation={[0, 0, 0]}>
+                        <circleGeometry args={[1.12, 64]} />
+                        <meshBasicMaterial
+                            map={texture}
+                            transparent
+                            opacity={hovered ? 1 : 0.9}
+                            depthWrite={false}
+                            toneMapped={false}
+                        />
+                    </mesh>
+                )}
 
                 {/* Coin Face Back - Same as front */}
                 <mesh position={[0, 0, -0.11]} rotation={[0, Math.PI, 0]}>
-                    <circleGeometry args={[1.1, 64]} />
+                    <circleGeometry args={[1.25, 64]} />
                     <meshPhysicalMaterial
                         color="#000000"
                         metalness={0.9}
@@ -450,19 +454,24 @@ const TechCoin: React.FC<{
                         opacity={0.9}
                     />
                 </mesh>
-                <mesh position={[0, 0, -0.12]} rotation={[0, Math.PI, 0]}>
-                    <circleGeometry args={[0.9, 64]} />
-                    <meshBasicMaterial
-                        map={texture}
-                        transparent
-                        opacity={hovered ? 1 : 0.8}
-                    />
-                </mesh>
+                {/* Logo Decal - Back (Circular & Larger) */}
+                {texture && (
+                    <mesh position={[0, 0, -0.12]} rotation={[0, Math.PI, 0]}>
+                        <circleGeometry args={[1.12, 64]} />
+                        <meshBasicMaterial
+                            map={texture}
+                            transparent
+                            opacity={hovered ? 1 : 0.9}
+                            depthWrite={false}
+                            toneMapped={false}
+                        />
+                    </mesh>
+                )}
 
                 {/* Glow Aura when Hovered - Enhanced */}
                 {hovered && (
                     <mesh>
-                        <sphereGeometry args={[1.6, 32, 32]} />
+                        <sphereGeometry args={[1.8, 32, 32]} />
                         <meshBasicMaterial
                             color={skill.color}
                             transparent
@@ -477,11 +486,11 @@ const TechCoin: React.FC<{
                 {hovered && (
                     <group ref={orbitRef}>
                         <mesh rotation={[Math.PI / 2, 0, 0]}>
-                            <torusGeometry args={[1.8, 0.01, 16, 100]} />
+                            <torusGeometry args={[2.0, 0.015, 16, 100]} />
                             <meshBasicMaterial color={skill.color} transparent opacity={0.6} />
                         </mesh>
                         <mesh rotation={[0, Math.PI / 2, 0]}>
-                            <torusGeometry args={[2.0, 0.01, 16, 100]} />
+                            <torusGeometry args={[2.2, 0.015, 16, 100]} />
                             <meshBasicMaterial color={skill.color} transparent opacity={0.4} />
                         </mesh>
                     </group>
