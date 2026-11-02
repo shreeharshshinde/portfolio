@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, ArrowUpRight, Calendar, Clock, Layers } from 'lucide-react';
+import { BookOpen, ArrowUpRight, Calendar, Clock, Sparkles } from 'lucide-react';
 import { blogPosts, type BlogPost } from '../data/blogs';
 
 export const BlogsSection: React.FC = () => {
     const navigate = useNavigate();
-    const [isFanned, setIsFanned] = useState(false);
-    const [activeCardIndex, setActiveCardIndex] = useState<number | null>(null);
+    const [featured, ...sidePosts] = blogPosts;
 
     const handleCardClick = (post: BlogPost) => {
         if (post.date !== 'Coming Soon') {
@@ -28,13 +27,13 @@ export const BlogsSection: React.FC = () => {
                 }}
             />
 
-            {/* Ambient Warm Glow */}
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-orange-600/10 blur-[140px] pointer-events-none rounded-full" />
+            {/* Ambient Radial Glow */}
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-orange-600/10 blur-[160px] pointer-events-none rounded-full" />
 
-            <div className="relative z-10 container mx-auto px-6 max-w-5xl">
+            <div className="relative z-10 container mx-auto px-6 max-w-7xl">
 
                 {/* ── Section Header ─────────────────────────────────── */}
-                <div className="flex flex-col items-center mb-14 text-center">
+                <div className="flex flex-col items-center mb-16 text-center">
                     <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 mb-3">
                         <BookOpen size={14} className="animate-pulse" />
                         <span className="tracking-[0.3em] text-[11px] font-semibold">
@@ -46,175 +45,189 @@ export const BlogsSection: React.FC = () => {
                         Field Logs
                     </h2>
 
-                    <p className="text-gray-400 text-sm max-w-lg font-sans mb-4">
+                    <p className="text-gray-400 text-sm max-w-xl font-sans mb-4">
                         Deep dives into graphics programming, distributed architectures, and developer tooling.
                     </p>
 
-                    <div className="w-full max-w-xs h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
-
-                    {/* Hint badge */}
-                    <div className="mt-5 flex items-center gap-2 text-[11px] text-gray-500 font-mono tracking-widest uppercase">
-                        <Layers size={13} className="text-orange-400" />
-                        <span>Hover deck to fan out articles</span>
-                    </div>
+                    <div className="w-full max-w-md h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
                 </div>
 
-                {/* ── Fixed-Height Stable Deck Container (Zero Layout Shift) ── */}
-                <div
-                    className="relative w-full h-[470px] select-none"
-                    onMouseEnter={() => setIsFanned(true)}
-                    onMouseLeave={() => {
-                        setIsFanned(false);
-                        setActiveCardIndex(null);
-                    }}
-                    onTouchStart={() => setIsFanned(prev => !prev)}
-                >
-                    {blogPosts.map((post, index) => {
-                        const isHovered = activeCardIndex === index;
-                        const isClickable = post.date !== 'Coming Soon';
+                {/* ── Editorial Bento Grid ───────────────────────────── */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-14">
 
-                        // Resting tiered cascade (matching sketch)
-                        const idleY = index * 46;
-                        const idleX = index * 18;
-                        const idleScale = 1 - (blogPosts.length - 1 - index) * 0.025;
-                        const idleZ = index + 1;
+                    {/* ── Left Column: Featured Visual Hero Card (7 cols) ── */}
+                    {featured && (
+                        <div
+                            onClick={() => handleCardClick(featured)}
+                            className="lg:col-span-7 group relative flex flex-col justify-between rounded-2xl border border-white/10 hover:border-orange-500/60 bg-zinc-950/80 backdrop-blur-xl overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-[0_0_50px_rgba(249,115,22,0.2)] hover:-translate-y-1"
+                            style={{ minHeight: '480px' }}
+                        >
+                            {/* Full-bleed Hero Visual */}
+                            {featured.heroImage && (
+                                <div className="absolute inset-0 overflow-hidden">
+                                    <img
+                                        src={featured.heroImage}
+                                        alt={featured.title}
+                                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-35 group-hover:opacity-45"
+                                    />
+                                    {/* Vignette Gradients for readability */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/30" />
+                                    <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/30" />
+                                </div>
+                            )}
 
-                        // Fanned out positions — smooth, non-overlapping rows within the same 470px box
-                        const fannedY = index * 148;
-                        const fannedX = 0;
-                        const fannedScale = isHovered ? 1.015 : 1.0;
-                        const fannedZ = isHovered ? 30 : 10 + index;
+                            {/* Corner bracket accents */}
+                            <div className="absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-white/20 group-hover:border-orange-400 transition-colors duration-300" />
+                            <div className="absolute top-0 right-0 w-3.5 h-3.5 border-t-2 border-r-2 border-white/20 group-hover:border-orange-400 transition-colors duration-300" />
+                            <div className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-white/20 group-hover:border-orange-400 transition-colors duration-300" />
+                            <div className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-white/20 group-hover:border-orange-400 transition-colors duration-300" />
 
-                        const currentY = isFanned ? fannedY : idleY;
-                        const currentX = isFanned ? fannedX : idleX;
-                        const currentScale = isFanned ? fannedScale : idleScale;
-                        const currentZ = isHovered ? 40 : (isFanned ? fannedZ : idleZ);
+                            {/* Neon scanline accent bar on hover */}
+                            <div className="absolute bottom-0 left-0 h-[2px] bg-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.9)] transition-all duration-500 w-0 group-hover:w-full" />
 
-                        return (
-                            <div
-                                key={post.slug}
-                                onClick={() => handleCardClick(post)}
-                                onMouseEnter={() => isFanned && setActiveCardIndex(index)}
-                                onMouseLeave={() => isFanned && setActiveCardIndex(null)}
-                                className={`absolute left-0 right-0 rounded-xl border backdrop-blur-xl overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-                                    isClickable ? 'cursor-pointer' : 'cursor-default'
-                                } ${
-                                    isHovered
-                                        ? 'border-orange-500/70 shadow-[0_12px_35px_rgba(249,115,22,0.25)]'
-                                        : 'border-white/10 hover:border-white/20 shadow-[0_8px_25px_rgba(0,0,0,0.7)]'
-                                }`}
-                                style={{
-                                    transform: `translate3d(${currentX}px, ${currentY}px, 0) scale(${currentScale})`,
-                                    zIndex: currentZ,
-                                    backgroundColor: 'rgba(12, 12, 14, 0.94)',
-                                    height: '136px',
-                                    willChange: 'transform',
-                                }}
-                            >
-                                {/* Hero Image Glow on the right side if available */}
-                                {post.heroImage && (
-                                    <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-25 pointer-events-none overflow-hidden">
-                                        <img
-                                            src={post.heroImage}
-                                            alt={post.title}
-                                            className="w-full h-full object-cover mix-blend-screen"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
-                                    </div>
-                                )}
+                            {/* Hero Card Top Bar */}
+                            <div className="relative z-10 p-6 md:p-8 flex items-center justify-between">
+                                <div className="flex items-center gap-2.5">
+                                    <span className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-orange-500 text-black text-[10px] font-black tracking-widest uppercase shadow-md">
+                                        <Sparkles size={11} />
+                                        FEATURED
+                                    </span>
+                                    <span className="text-[11px] font-mono text-orange-300/90 border border-orange-500/30 bg-orange-950/40 px-3 py-1 rounded-md">
+                                        {featured.category}
+                                    </span>
+                                </div>
 
-                                {/* Colored left status bar */}
-                                <div
-                                    className="absolute left-0 top-0 bottom-0 w-1.5 transition-all duration-300"
-                                    style={{
-                                        backgroundColor: post.accentColor,
-                                        opacity: isHovered ? 1 : 0.6,
-                                    }}
-                                />
+                                <div className="flex items-center gap-3 text-xs text-gray-400 font-mono">
+                                    <span className="flex items-center gap-1.5">
+                                        <Calendar size={13} />
+                                        {featured.date}
+                                    </span>
+                                    <span className="hidden sm:flex items-center gap-1.5">
+                                        <Clock size={13} />
+                                        {featured.readTime}
+                                    </span>
+                                </div>
+                            </div>
 
-                                {/* Card Body */}
-                                <div className="p-5 pl-7 pr-6 flex flex-col justify-between h-full relative z-10">
-                                    {/* Top Line: Category & Meta */}
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-2">
+                            {/* Hero Card Bottom Content */}
+                            <div className="relative z-10 p-6 md:p-8 pt-16">
+                                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white group-hover:text-orange-200 transition-colors duration-300 mb-4 leading-tight">
+                                    {featured.title}
+                                </h3>
+
+                                <p className="text-gray-300 text-sm md:text-base leading-relaxed max-w-2xl font-sans mb-6 line-clamp-3">
+                                    {featured.subtitle}
+                                </p>
+
+                                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+                                    {/* Tech Stack Pills */}
+                                    <div className="flex flex-wrap gap-2">
+                                        {featured.tags.map((tag, i) => (
                                             <span
-                                                className={`text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border ${post.tagColor}`}
+                                                key={i}
+                                                className="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-300 font-mono group-hover:border-orange-500/30 transition-colors"
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    {/* Action link */}
+                                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-400 group-hover:text-orange-300 transition-colors">
+                                        <span>Read Article</span>
+                                        <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* ── Right Column: 2 Stacked Reading Cards (5 cols) ─── */}
+                    <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+                        {sidePosts.map((post) => {
+                            const isClickable = post.date !== 'Coming Soon';
+
+                            return (
+                                <div
+                                    key={post.slug}
+                                    onClick={() => handleCardClick(post)}
+                                    className={`group relative flex flex-col justify-between p-6 md:p-7 rounded-2xl border border-white/10 bg-zinc-950/80 backdrop-blur-xl transition-all duration-400 flex-1 ${
+                                        isClickable
+                                            ? 'cursor-pointer hover:border-cyan-400/60 hover:shadow-[0_0_35px_rgba(34,211,238,0.2)] hover:-translate-y-1'
+                                            : 'hover:border-white/20'
+                                    }`}
+                                >
+                                    {/* Dynamic Colored Left Accent Strip */}
+                                    <div
+                                        className="absolute left-0 top-0 bottom-0 w-1.5 transition-all duration-300 rounded-l-2xl"
+                                        style={{ backgroundColor: post.accentColor }}
+                                    />
+
+                                    <div>
+                                        {/* Meta Header */}
+                                        <div className="flex items-center justify-between mb-3">
+                                            <span
+                                                className={`text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded border ${post.tagColor}`}
                                             >
                                                 {post.category}
                                             </span>
-                                            {post.date === 'Coming Soon' && (
-                                                <span className="text-[9px] text-gray-500 border border-white/10 px-2 py-0.5 rounded-full tracking-widest font-mono">
-                                                    UPCOMING
-                                                </span>
-                                            )}
-                                        </div>
 
-                                        <div className="flex items-center gap-3 text-[11px] text-gray-400 font-mono">
-                                            <span className="flex items-center gap-1">
-                                                <Calendar size={12} />
-                                                {post.date}
-                                            </span>
-                                            <span className="hidden sm:flex items-center gap-1">
-                                                <Clock size={12} />
-                                                {post.readTime}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    {/* Middle Line: Title & CTA Button */}
-                                    <div className="flex items-center justify-between gap-4">
-                                        <h3
-                                            className={`text-base md:text-lg font-bold tracking-tight line-clamp-1 transition-colors duration-200 ${
-                                                isHovered ? 'text-orange-200' : 'text-white'
-                                            }`}
-                                        >
-                                            {post.title}
-                                        </h3>
-
-                                        {isClickable && (
-                                            <div
-                                                className={`p-1.5 rounded-full border transition-all duration-200 flex-shrink-0 ${
-                                                    isHovered
-                                                        ? 'bg-orange-500 text-black border-orange-400'
-                                                        : 'bg-white/5 border-white/10 text-gray-400'
-                                                }`}
-                                            >
-                                                <ArrowUpRight size={14} className={isHovered ? 'translate-x-0.5 -translate-y-0.5 transition-transform' : ''} />
+                                            <div className="flex items-center gap-3 text-xs text-gray-500 font-mono">
+                                                <span>{post.date}</span>
+                                                <span>·</span>
+                                                <span>{post.readTime}</span>
                                             </div>
-                                        )}
-                                    </div>
+                                        </div>
 
-                                    {/* Bottom Line: Subtitle & Tech Tags */}
-                                    <div className="flex items-center justify-between gap-4">
-                                        <p className="text-gray-400 text-xs font-sans line-clamp-1 max-w-xl">
+                                        {/* Title */}
+                                        <h4 className="text-lg md:text-xl font-bold text-white group-hover:text-gray-100 transition-colors mb-2.5 tracking-tight">
+                                            {post.title}
+                                        </h4>
+
+                                        {/* Subtitle / Excerpt */}
+                                        <p className="text-sm text-gray-400 font-sans leading-relaxed line-clamp-2 mb-4">
                                             {post.subtitle}
                                         </p>
+                                    </div>
 
-                                        <div className="hidden md:flex items-center gap-1.5 flex-shrink-0">
+                                    {/* Tech Tags & Status Footer */}
+                                    <div className="flex items-center justify-between pt-3.5 border-t border-white/10 mt-auto">
+                                        <div className="flex flex-wrap gap-1.5">
                                             {post.tags.slice(0, 3).map((tag, i) => (
                                                 <span
                                                     key={i}
-                                                    className="text-[10px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-gray-400 font-mono"
+                                                    className="text-[11px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-gray-400 font-mono"
                                                 >
                                                     {tag}
                                                 </span>
                                             ))}
                                         </div>
+
+                                        {isClickable ? (
+                                            <div className="p-1.5 rounded-full border border-white/10 bg-white/5 text-gray-400 group-hover:text-white group-hover:border-white/30 transition-all">
+                                                <ArrowUpRight size={14} />
+                                            </div>
+                                        ) : (
+                                            <span className="text-[10px] text-gray-500 font-mono tracking-wider uppercase">
+                                                Upcoming
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
-                            </div>
-                        );
-                    })}
+                            );
+                        })}
+                    </div>
+
                 </div>
 
-                {/* ── Footer CTA (Never Moves, 100% Stable) ───────────── */}
-                <div className="text-center mt-12 relative z-20">
+                {/* ── Footer CTA Button ──────────────────────────────── */}
+                <div className="text-center relative z-20">
                     <button
                         onClick={() => navigate('/blogs')}
                         className="inline-flex items-center gap-3 px-8 py-3.5 rounded-xl border border-white/10 bg-zinc-900/80 hover:bg-orange-500/10 hover:border-orange-500/50 text-gray-200 hover:text-orange-300 transition-all duration-300 tracking-[0.15em] text-xs font-bold uppercase shadow-lg backdrop-blur-sm group"
                     >
                         <BookOpen size={16} className="transition-transform duration-300 group-hover:scale-110" />
-                        <span>Discover All Blogs</span>
+                        <span>Explore All Blogs</span>
                         <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </button>
                 </div>
