@@ -7,6 +7,7 @@ import { LoadingScreen } from '../components/loading/LoadingScreen';
 const AboutSection = React.lazy(() => import('../components/AboutSection').then(module => ({ default: module.AboutSection })));
 const SkillsSection = React.lazy(() => import('../components/skills/SkillSelection').then(module => ({ default: module.SkillsSection })));
 const ProjectsSection = React.lazy(() => import('../components/ProjectSection').then(module => ({ default: module.ProjectsSection })));
+const BlogsSection = React.lazy(() => import('../components/BlogsSection').then(module => ({ default: module.BlogsSection })));
 const ContactSection = React.lazy(() => import('../components/ContactSection').then(module => ({ default: module.ContactSection })));
 const Footer = React.lazy(() => import('../components/Footer').then(module => ({ default: module.Footer })));
 
@@ -28,6 +29,7 @@ const Home: React.FC = () => {
     const aboutRef = useRef<HTMLDivElement>(null);
     const skillsRef = useRef<HTMLDivElement>(null);
     const projectsRef = useRef<HTMLDivElement>(null);
+    const blogsRef = useRef<HTMLDivElement>(null);
     const contactRef = useRef<HTMLDivElement>(null);
 
     const navLinks: NavLink[] = [
@@ -35,8 +37,8 @@ const Home: React.FC = () => {
         { id: 'about', title: 'About', ref: aboutRef },
         { id: 'skills', title: 'Skills', ref: skillsRef },
         { id: 'projects', title: 'Projects', ref: projectsRef },
+        { id: 'blogs', title: 'Blogs', ref: blogsRef },
         { id: 'contact', title: 'Contact', ref: contactRef },
-        { id: 'blogs', title: 'Blogs', path: '/blogs' },
     ];
 
     const handleScroll = (ref: RefObject<HTMLDivElement | null>) => {
@@ -45,8 +47,8 @@ const Home: React.FC = () => {
 
     useEffect(() => {
         const handleManualScroll = () => {
-            const sections = [homeRef, aboutRef, skillsRef, projectsRef, contactRef];
-            const sectionIds = ['home', 'about', 'skills', 'projects', 'contact'];
+            const sections = [homeRef, aboutRef, skillsRef, projectsRef, blogsRef, contactRef];
+            const sectionIds = ['home', 'about', 'skills', 'projects', 'blogs', 'contact'];
             const scrollPosition = window.scrollY + window.innerHeight / 2;
 
             for (let i = sections.length - 1; i >= 0; i--) {
@@ -121,6 +123,11 @@ const Home: React.FC = () => {
                 <section id="projects" ref={projectsRef}>
                     <Suspense fallback={<div className="h-screen bg-black" />}>
                         <ProjectsSection />
+                    </Suspense>
+                </section>
+                <section id="blogs" ref={blogsRef}>
+                    <Suspense fallback={<div className="h-screen bg-black" />}>
+                        <BlogsSection />
                     </Suspense>
                 </section>
                 <section id="contact" ref={contactRef}>
