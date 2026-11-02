@@ -59,8 +59,8 @@ export const BlogsSection: React.FC = () => {
                     {featured && (
                         <div
                             onClick={() => handleCardClick(featured)}
-                            className="lg:col-span-7 group relative flex flex-col justify-between rounded-2xl border border-white/10 hover:border-orange-500/60 bg-zinc-950/80 backdrop-blur-xl overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-[0_0_50px_rgba(249,115,22,0.2)] hover:-translate-y-1"
-                            style={{ minHeight: '480px' }}
+                            className={`lg:col-span-7 group relative flex flex-col justify-between rounded-2xl border border-white/10 ${featured.theme.cardBorderHover} ${featured.theme.cardShadowHover} bg-zinc-950/90 backdrop-blur-xl overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-1`}
+                            style={{ minHeight: '500px' }}
                         >
                             {/* Full-bleed Hero Visual */}
                             {featured.heroImage && (
@@ -77,13 +77,13 @@ export const BlogsSection: React.FC = () => {
                             )}
 
                             {/* Corner bracket accents */}
-                            <div className="absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-white/20 group-hover:border-orange-400 transition-colors duration-300" />
-                            <div className="absolute top-0 right-0 w-3.5 h-3.5 border-t-2 border-r-2 border-white/20 group-hover:border-orange-400 transition-colors duration-300" />
-                            <div className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-white/20 group-hover:border-orange-400 transition-colors duration-300" />
-                            <div className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-white/20 group-hover:border-orange-400 transition-colors duration-300" />
+                            <div className={`absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-white/20 ${featured.theme.cornerColor} transition-colors duration-300`} />
+                            <div className={`absolute top-0 right-0 w-3.5 h-3.5 border-t-2 border-r-2 border-white/20 ${featured.theme.cornerColor} transition-colors duration-300`} />
+                            <div className={`absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-white/20 ${featured.theme.cornerColor} transition-colors duration-300`} />
+                            <div className={`absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-white/20 ${featured.theme.cornerColor} transition-colors duration-300`} />
 
                             {/* Neon scanline accent bar on hover */}
-                            <div className="absolute bottom-0 left-0 h-[2px] bg-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.9)] transition-all duration-500 w-0 group-hover:w-full" />
+                            <div className={`absolute bottom-0 left-0 h-[2px] ${featured.theme.barBg} transition-all duration-500 w-0 group-hover:w-full`} />
 
                             {/* Hero Card Top Bar */}
                             <div className="relative z-10 p-6 md:p-8 flex items-center justify-between">
@@ -92,7 +92,7 @@ export const BlogsSection: React.FC = () => {
                                         <Sparkles size={11} />
                                         FEATURED
                                     </span>
-                                    <span className="text-[11px] font-mono text-orange-300/90 border border-orange-500/30 bg-orange-950/40 px-3 py-1 rounded-md">
+                                    <span className={`text-[11px] font-mono border px-3 py-1 rounded-md ${featured.theme.categoryBadge}`}>
                                         {featured.category}
                                     </span>
                                 </div>
@@ -111,7 +111,7 @@ export const BlogsSection: React.FC = () => {
 
                             {/* Hero Card Bottom Content */}
                             <div className="relative z-10 p-6 md:p-8 pt-16">
-                                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white group-hover:text-orange-200 transition-colors duration-300 mb-4 leading-tight">
+                                <h3 className={`text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white ${featured.theme.titleHover} transition-colors duration-300 mb-4 leading-tight`}>
                                     {featured.title}
                                 </h3>
 
@@ -125,7 +125,7 @@ export const BlogsSection: React.FC = () => {
                                         {featured.tags.map((tag, i) => (
                                             <span
                                                 key={i}
-                                                className="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-300 font-mono group-hover:border-orange-500/30 transition-colors"
+                                                className={`text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-300 font-mono ${featured.theme.tagHover} transition-colors`}
                                             >
                                                 {tag}
                                             </span>
@@ -142,61 +142,95 @@ export const BlogsSection: React.FC = () => {
                         </div>
                     )}
 
-                    {/* ── Right Column: 2 Stacked Reading Cards (5 cols) ─── */}
+                    {/* ── Right Column: 2 Flashy Tech Reading Cards (5 cols) ─── */}
                     <div className="lg:col-span-5 flex flex-col justify-between gap-6">
                         {sidePosts.map((post) => {
                             const isClickable = post.date !== 'Coming Soon';
+                            const t = post.theme;
+                            const Icon = post.icon;
 
                             return (
                                 <div
                                     key={post.slug}
                                     onClick={() => handleCardClick(post)}
-                                    className={`group relative flex flex-col justify-between p-6 md:p-7 rounded-2xl border border-white/10 bg-zinc-950/80 backdrop-blur-xl transition-all duration-400 flex-1 ${
-                                        isClickable
-                                            ? 'cursor-pointer hover:border-cyan-400/60 hover:shadow-[0_0_35px_rgba(34,211,238,0.2)] hover:-translate-y-1'
-                                            : 'hover:border-white/20'
+                                    className={`group relative flex flex-col justify-between p-6 md:p-7 rounded-2xl border border-white/10 ${t.cardBorderHover} ${t.cardShadowHover} bg-zinc-950/85 backdrop-blur-xl transition-all duration-400 flex-1 overflow-hidden hover:-translate-y-1 ${
+                                        isClickable ? 'cursor-pointer' : 'cursor-default'
                                     }`}
                                 >
+                                    {/* Dynamic Glowing Mesh Gradient Background */}
+                                    <div className={`absolute inset-0 bg-gradient-to-br ${t.meshBg} opacity-60 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none`} />
+
+                                    {/* Ambient Glowing Halo in Top-Right Corner */}
+                                    <div className={`absolute -top-12 -right-12 w-48 h-48 ${t.glowBlob} blur-3xl rounded-full pointer-events-none transition-all duration-500 group-hover:scale-125`} />
+
+                                    {/* Sci-Fi Watermark Icon in Background */}
+                                    <div className="absolute right-3 bottom-2 text-white/5 group-hover:text-white/10 transition-colors duration-500 pointer-events-none transform -rotate-12 group-hover:scale-110">
+                                        <Icon size={120} strokeWidth={1} />
+                                    </div>
+
+                                    {/* Tech Grid Lines Overlay */}
+                                    <div
+                                        className="absolute inset-0 opacity-[0.06] pointer-events-none"
+                                        style={{
+                                            backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)`,
+                                            backgroundSize: '16px 16px',
+                                        }}
+                                    />
+
+                                    {/* Cybernetic Corner Brackets */}
+                                    <div className={`absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-white/15 ${t.cornerColor} transition-colors duration-300`} />
+                                    <div className={`absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-white/15 ${t.cornerColor} transition-colors duration-300`} />
+                                    <div className={`absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-white/15 ${t.cornerColor} transition-colors duration-300`} />
+                                    <div className={`absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-white/15 ${t.cornerColor} transition-colors duration-300`} />
+
+                                    {/* Animated Bottom Neon Glow Bar */}
+                                    <div className={`absolute bottom-0 left-0 h-[2px] ${t.barBg} transition-all duration-500 w-0 group-hover:w-full`} />
+
                                     {/* Dynamic Colored Left Accent Strip */}
                                     <div
                                         className="absolute left-0 top-0 bottom-0 w-1.5 transition-all duration-300 rounded-l-2xl"
                                         style={{ backgroundColor: post.accentColor }}
                                     />
 
-                                    <div>
+                                    <div className="relative z-10">
                                         {/* Meta Header */}
-                                        <div className="flex items-center justify-between mb-3">
-                                            <span
-                                                className={`text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded border ${post.tagColor}`}
-                                            >
-                                                {post.category}
-                                            </span>
+                                        <div className="flex items-center justify-between mb-3.5">
+                                            <div className="flex items-center gap-2">
+                                                {/* Pulsing LED status dot */}
+                                                <div className={`w-2 h-2 rounded-full ${t.ledGlow}`} />
 
-                                            <div className="flex items-center gap-3 text-xs text-gray-500 font-mono">
+                                                <span
+                                                    className={`text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded border ${t.categoryBadge}`}
+                                                >
+                                                    {post.category}
+                                                </span>
+                                            </div>
+
+                                            <div className="flex items-center gap-2.5 text-xs text-gray-400 font-mono">
                                                 <span>{post.date}</span>
-                                                <span>·</span>
+                                                <span className="text-gray-600">·</span>
                                                 <span>{post.readTime}</span>
                                             </div>
                                         </div>
 
-                                        {/* Title */}
-                                        <h4 className="text-lg md:text-xl font-bold text-white group-hover:text-gray-100 transition-colors mb-2.5 tracking-tight">
-                                            {post.title}
+                                        {/* Title with theme hover glow */}
+                                        <h4 className={`text-lg md:text-xl font-bold text-white ${t.titleHover} transition-colors mb-2.5 tracking-tight flex items-center gap-2`}>
+                                            <span>{post.title}</span>
                                         </h4>
 
                                         {/* Subtitle / Excerpt */}
-                                        <p className="text-sm text-gray-400 font-sans leading-relaxed line-clamp-2 mb-4">
+                                        <p className="text-sm text-gray-300/80 font-sans leading-relaxed line-clamp-2 mb-4 group-hover:text-gray-200 transition-colors">
                                             {post.subtitle}
                                         </p>
                                     </div>
 
                                     {/* Tech Tags & Status Footer */}
-                                    <div className="flex items-center justify-between pt-3.5 border-t border-white/10 mt-auto">
+                                    <div className="relative z-10 flex items-center justify-between pt-3.5 border-t border-white/10 mt-auto">
                                         <div className="flex flex-wrap gap-1.5">
-                                            {post.tags.slice(0, 3).map((tag, i) => (
+                                            {post.tags.slice(0, 4).map((tag, i) => (
                                                 <span
                                                     key={i}
-                                                    className="text-[11px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-gray-400 font-mono"
+                                                    className={`text-[11px] px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/10 text-gray-400 font-mono ${t.tagHover} transition-all`}
                                                 >
                                                     {tag}
                                                 </span>
@@ -208,8 +242,8 @@ export const BlogsSection: React.FC = () => {
                                                 <ArrowUpRight size={14} />
                                             </div>
                                         ) : (
-                                            <span className="text-[10px] text-gray-500 font-mono tracking-wider uppercase">
-                                                Upcoming
+                                            <span className="text-[10px] text-gray-400 border border-white/10 px-2.5 py-0.5 rounded-full font-mono tracking-widest uppercase bg-white/[0.03]">
+                                                UPCOMING
                                             </span>
                                         )}
                                     </div>
