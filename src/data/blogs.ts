@@ -15,6 +15,8 @@ export interface BlogTheme {
 
 export interface BlogPost {
     slug: string;
+    postNumber: number;
+    published: boolean;
     title: string;
     subtitle: string;
     date: string;
@@ -30,6 +32,8 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
     {
         slug: 'endurance-loading-scene',
+        postNumber: 1,
+        published: true,
         title: 'Building the Endurance Loading Scene',
         subtitle: 'Deep dive into Three.js, React Three Fiber, and Draco compression to create an immersive cinematic gravity-assist sequence.',
         date: 'Oct 10, 2026',
@@ -54,6 +58,8 @@ export const blogPosts: BlogPost[] = [
     },
     {
         slug: 'building-orion-orchestrator',
+        postNumber: 2,
+        published: false,
         title: 'Orion: Distributed ML Job Orchestrator',
         subtitle: 'Designing a durable Kubernetes-native job execution engine with Redis Streams priority queues, gRPC, and DAG pipelines.',
         date: 'Coming Soon',
@@ -77,6 +83,8 @@ export const blogPosts: BlogPost[] = [
     },
     {
         slug: 'tileguard-geospatial-devtools',
+        postNumber: 3,
+        published: false,
         title: 'TileGuard: ESLint for Vector Tile Architecture',
         subtitle: 'Rule-based validation engine and automated schema enforcement for MapLibre styles and Mapbox vector tile specifications.',
         date: 'Coming Soon',
@@ -99,3 +107,6 @@ export const blogPosts: BlogPost[] = [
         },
     },
 ];
+
+export const publishedPosts = blogPosts.filter((p) => p.published);
+export const upcomingPosts = blogPosts.filter((p) => !p.published);
