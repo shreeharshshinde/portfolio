@@ -71,14 +71,25 @@ const PostRow: React.FC<PostRowProps> = ({ post, index, visible, onClick }) => {
 
             {/* Body */}
             <div className="flex-1 min-w-0">
-                {/* Category */}
-                <div className="flex items-center gap-2 mb-1.5">
+                {/* Category & Badges */}
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     <span
                         className="font-mono text-[10px] tracking-widest uppercase font-semibold"
                         style={{ color: post.published ? post.accentColor : '#4b5563' }}
                     >
                         {post.category}
                     </span>
+                    {post.source === 'Medium' && (
+                        <span className="font-mono text-[9px] font-semibold tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full uppercase flex items-center gap-1">
+                            <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
+                            Medium
+                        </span>
+                    )}
+                    {post.claps ? (
+                        <span className="font-mono text-[9px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <span>👏</span> {post.claps}
+                        </span>
+                    ) : null}
                     {!post.published && (
                         <span className="font-mono text-[10px] text-gray-600 border border-white/10 px-2 py-0.5 rounded-full tracking-widest uppercase">
                             Upcoming
@@ -127,7 +138,10 @@ const PostRow: React.FC<PostRowProps> = ({ post, index, visible, onClick }) => {
 
             {/* Arrow */}
             {post.published && (
-                <div className="shrink-0 mt-1 transition-all duration-200 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <div className="shrink-0 mt-1 flex items-center gap-1.5 transition-all duration-200 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    {post.externalUrl ? (
+                        <span className="hidden group-hover:inline-block font-mono text-[10px] text-gray-400">Medium</span>
+                    ) : null}
                     <ArrowUpRight size={16} style={{ color: post.accentColor }} />
                 </div>
             )}
@@ -295,7 +309,14 @@ const BlogFeed: React.FC = () => {
                             post={post}
                             index={idx}
                             visible={listVisible}
-                            onClick={() => post.published && navigate(`/blogs/${post.slug}`)}
+                            onClick={() => {
+                                if (!post.published) return;
+                                if (post.externalUrl) {
+                                    window.open(post.externalUrl, '_blank', 'noopener,noreferrer');
+                                } else {
+                                    navigate(`/blogs/${post.slug}`);
+                                }
+                            }}
                         />
                     ))}
                 </div>
