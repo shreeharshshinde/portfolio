@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ArrowUpRight, Clock, Calendar, ArrowLeft } from 'lucide-react';
 import { Header } from '../components/Header';
+import { blogPosts, publishedPosts, upcomingPosts, type BlogPost } from '../data/blogs';
 
-
-// Dummy navLinks since Header needs them, but Header will route using /#id
 const blogNavLinks = [
     { id: 'home', title: 'Home' },
     { id: 'about', title: 'About' },
@@ -13,69 +13,190 @@ const blogNavLinks = [
     { id: 'blogs', title: 'Blogs', path: '/blogs' },
 ];
 
+type Filter = 'all' | 'published' | 'upcoming';
+
 const BlogFeed: React.FC = () => {
     const navigate = useNavigate();
+    const [filter, setFilter] = useState<Filter>('all');
+
+    const visiblePosts: BlogPost[] =
+        filter === 'published' ? publishedPosts :
+        filter === 'upcoming'  ? upcomingPosts  :
+        blogPosts;
+
+    const handleCardClick = (post: BlogPost) => {
+        if (post.published) navigate(`/blogs/${post.slug}`);
+    };
 
     return (
-        <div className="min-h-screen bg-gray-950 text-white font-sans antialiased relative overflow-hidden">
+        <div className="min-h-screen bg-black text-white antialiased">
             <Header navLinks={blogNavLinks} activeSection="blogs" />
 
+            {/* Subtle background */}
+            <div
+                className="fixed inset-0 opacity-[0.05] pointer-events-none"
+                style={{
+                    backgroundImage: `
+                        linear-gradient(rgba(249,115,22,0.3) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(249,115,22,0.3) 1px, transparent 1px)
+                    `,
+                    backgroundSize: '40px 40px',
+                }}
+            />
 
-            
-            <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-                {/* Header Section */}
-                <div className="mb-16">
-                    <h1 className="text-5xl md:text-7xl font-bold mb-4 text-white tracking-tighter drop-shadow-2xl mix-blend-screen opacity-90" style={{ fontFamily: '"Dune Rise", sans-serif' }}>
-                        MISSION BLOGS
+            <div className="relative z-10 max-w-3xl mx-auto px-6 pt-32 pb-24">
+
+                {/* Back link */}
+                <button
+                    onClick={() => navigate('/')}
+                    className="group flex items-center gap-1.5 font-mono text-xs text-gray-600 hover:text-orange-400 transition-colors mb-10"
+                >
+                    <ArrowLeft size={13} className="transition-transform duration-200 group-hover:-translate-x-0.5" />
+                    <span>Home</span>
+                </button>
+
+                {/* Page header */}
+                <div className="mb-10">
+                    <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-3">
+                        Writing
                     </h1>
-                    <p className="text-orange-100/80 font-mono text-sm tracking-[0.3em] uppercase max-w-2xl">
-                        Archived transmissions, development blogs, and engineering insights from the frontier.
+                    <p className="text-gray-400 font-sans text-base leading-relaxed max-w-lg">
+                        Technical articles on graphics programming, distributed systems, and developer tooling.
                     </p>
                 </div>
 
-                {/* Log Feed Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {/* Premium Card 1 */}
-                    <div 
-                        onClick={() => navigate('/blogs/endurance-loading-scene')} 
-                        className="group relative bg-black/40 backdrop-blur-md border border-white/10 p-8 cursor-pointer transition-all duration-500 hover:border-orange-500/50 hover:bg-white/5 hover:scale-[1.02] overflow-hidden rounded-sm"
-                    >
-                        {/* Glow effect behind card on hover */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
-                        
-                        {/* High-tech corner accents */}
-                        <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-white/20 group-hover:border-orange-400 transition-colors duration-500"></div>
-                        <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-white/20 group-hover:border-orange-400 transition-colors duration-500"></div>
-                        <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-white/20 group-hover:border-orange-400 transition-colors duration-500"></div>
-                        <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-white/20 group-hover:border-orange-400 transition-colors duration-500"></div>
-
-                        <div className="relative z-10 flex flex-col h-full">
-                            <div className="flex justify-between items-center mb-6">
-                                <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></div>
-                                    <span className="text-[10px] font-mono tracking-widest text-orange-400/90">T-DATE: 2026.10.10</span>
-                                </div>
-                                <span className="text-[9px] font-mono text-white/50 border border-white/10 px-2 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm group-hover:border-orange-500/30 transition-colors">SYSTEM ARCHITECTURE</span>
-                            </div>
-                            
-                            <h2 className="text-2xl font-bold mb-4 text-white/90 group-hover:text-orange-100 transition-colors tracking-tight">Building the Endurance Loading Scene</h2>
-                            
-                            <p className="text-sm text-gray-400 mb-8 flex-grow leading-relaxed group-hover:text-gray-300 transition-colors">
-                                A deep dive into utilizing Three.js, React Three Fiber, and Draco compression to create an immersive gravity-assist loading sequence.
-                            </p>
-                            
-                            <div className="flex items-center text-xs font-mono text-white/40 group-hover:text-orange-400 transition-colors uppercase tracking-[0.2em]">
-                                <span>Decrypting Log</span>
-                                <span className="ml-2 opacity-0 group-hover:opacity-100 group-hover:animate-pulse">_</span>
-                            </div>
-                        </div>
-                    </div>
-                    
+                {/* Filter tabs */}
+                <div className="flex items-center gap-1 mb-8 p-1 bg-white/[0.04] border border-white/10 rounded-lg w-fit font-mono text-xs">
+                    {(['all', 'published', 'upcoming'] as Filter[]).map((f) => {
+                        const count = f === 'all' ? blogPosts.length : f === 'published' ? publishedPosts.length : upcomingPosts.length;
+                        return (
+                            <button
+                                key={f}
+                                onClick={() => setFilter(f)}
+                                className={`px-4 py-1.5 rounded-md capitalize tracking-wider transition-all duration-200 flex items-center gap-2 ${
+                                    filter === f
+                                        ? 'bg-orange-500/20 text-orange-300 border border-orange-500/30'
+                                        : 'text-gray-500 hover:text-gray-300'
+                                }`}
+                            >
+                                {f}
+                                <span className={`text-[10px] ${filter === f ? 'text-orange-400' : 'text-gray-700'}`}>
+                                    {count}
+                                </span>
+                            </button>
+                        );
+                    })}
                 </div>
+
+                {/* Divider */}
+                <div className="h-px bg-white/10 mb-2" />
+
+                {/* Post list */}
+                <div className="divide-y divide-white/[0.07]">
+                    {visiblePosts.map((post) => {
+                        const Icon = post.icon;
+                        return (
+                            <article
+                                key={post.slug}
+                                onClick={() => handleCardClick(post)}
+                                className={`group flex items-start gap-5 py-8 -mx-4 px-4 rounded-lg transition-colors duration-200 ${
+                                    post.published
+                                        ? 'cursor-pointer hover:bg-white/[0.025]'
+                                        : 'cursor-default'
+                                }`}
+                            >
+                                {/* Icon */}
+                                <div
+                                    className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center border mt-0.5"
+                                    style={{
+                                        backgroundColor: post.published ? `${post.accentColor}15` : 'rgba(255,255,255,0.03)',
+                                        borderColor: post.published ? `${post.accentColor}25` : 'rgba(255,255,255,0.08)',
+                                    }}
+                                >
+                                    <Icon
+                                        size={20}
+                                        style={{ color: post.published ? post.accentColor : '#4b5563' }}
+                                        strokeWidth={1.5}
+                                    />
+                                </div>
+
+                                {/* Body */}
+                                <div className="flex-1 min-w-0">
+                                    {/* Category + badge */}
+                                    <div className="flex items-center gap-2 mb-2">
+                                        <span
+                                            className="font-mono text-[11px] tracking-widest uppercase font-semibold"
+                                            style={{ color: post.published ? post.accentColor : '#4b5563' }}
+                                        >
+                                            {post.category}
+                                        </span>
+                                        {!post.published && (
+                                            <span className="font-mono text-[10px] text-gray-600 border border-white/10 px-2 py-0.5 rounded-full tracking-widest uppercase">
+                                                Upcoming
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    {/* Title */}
+                                    <h2
+                                        className={`text-xl font-semibold leading-snug mb-2 transition-colors duration-200 ${
+                                            post.published
+                                                ? 'text-white group-hover:text-orange-100'
+                                                : 'text-gray-500'
+                                        }`}
+                                    >
+                                        {post.title}
+                                    </h2>
+
+                                    {/* Excerpt */}
+                                    <p className={`font-sans text-sm leading-relaxed mb-4 line-clamp-2 ${
+                                        post.published ? 'text-gray-400' : 'text-gray-600'
+                                    }`}>
+                                        {post.subtitle}
+                                    </p>
+
+                                    {/* Meta row */}
+                                    <div className="flex items-center gap-4 font-mono text-[11px] text-gray-600">
+                                        <span className="flex items-center gap-1.5">
+                                            <Calendar size={11} />
+                                            {post.date}
+                                        </span>
+                                        <span>·</span>
+                                        <span className="flex items-center gap-1.5">
+                                            <Clock size={11} />
+                                            {post.readTime}
+                                        </span>
+                                        <span>·</span>
+                                        <div className="flex items-center gap-1.5">
+                                            {post.tags.slice(0, 2).map((tag) => (
+                                                <span key={tag}>{tag}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Arrow */}
+                                {post.published && (
+                                    <div className="shrink-0 mt-1">
+                                        <ArrowUpRight
+                                            size={16}
+                                            className="text-gray-700 transition-all duration-200 group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        />
+                                    </div>
+                                )}
+                            </article>
+                        );
+                    })}
+                </div>
+
+                <div className="h-px bg-white/10 mt-2" />
+
+                {/* Footer count */}
+                <p className="font-mono text-xs text-gray-700 mt-6 text-center">
+                    {publishedPosts.length} published · {upcomingPosts.length} coming soon
+                </p>
+
             </div>
-            
-            {/* Scanlines Overlay */}
-            <div className="fixed inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.02)_50%),linear-gradient(90deg,rgba(255,0,0,0.01),rgba(0,255,0,0.01),rgba(0,0,255,0.01))] bg-[length:100%_4px,3px_100%] opacity-20 z-50"></div>
         </div>
     );
 };

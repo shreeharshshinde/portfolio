@@ -6,3 +6,18 @@
   font-weight: normal;
   font-style: normal;
 }
+
+/* Hide scrollbar globally for drum-wheel */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes bounce-x {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(4px); }
+}
+@keyframes bounce-x-reverse {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(-4px); }
+}
+.animate-bounce-x         { animation: bounce-x 1s ease-in-out infinite; }
+.animate-bounce-x-reverse { animation: bounce-x-reverse 1s ease-in-out infinite; }
